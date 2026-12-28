@@ -2,6 +2,10 @@ source "https://rubygems.org"
 
 gemspec
 
+# CI sets this to test against an older Rails.
+rails_version = ENV["RAILS_VERSION"].to_s
+gem "railties", "~> #{rails_version}.0" unless rails_version.empty?
+
 group :development, :test do
   gem "rubocop-rails-omakase", require: false
 
