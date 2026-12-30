@@ -100,3 +100,21 @@ async function selectChip(page) {
   await page.locator("lexxy-editor action-text-attachment").first().click()
   await expect(page.locator("lexxy-editor action-text-attachment.node--selected")).toHaveCount(1)
 }
+
+test("chips with no space between them have a gap narrower than a space", async ({ page }) => {
+  await editable(page).click()
+  await insertFromMenu(page, "Company")
+  await insertFromMenu(page, "First name")
+  await editable(page).pressSequentially(" ")
+  await insertFromMenu(page, "Company")
+  await expect(chip(page)).toHaveCount(3)
+
+  const [ first, second, third ] = await chip(page).evaluateAll((chips) => chips.map((chip) => chip.getBoundingClientRect().toJSON()))
+  expect(second.left - first.right).toBeCloseTo(1, 1)
+  expect(third.left - second.right).toBeGreaterThan(3)
+})
+
+async function insertFromMenu(page, name) {
+  await page.locator("button[name='variable']").click()
+  await page.locator(".lexxy-variables-menu__item", { hasText: name }).click()
+}
