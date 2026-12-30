@@ -324,6 +324,7 @@ end
 | `assigns` | reads `#value` off catalog items | The render-time lookup. A `->(context, used_keys)` or `->(used_keys)` lambda that receives only the keys used in the content being rendered and returns a `{ key => value }` hash. Per-render values can also be passed straight to `with_variables` (see [Examples](#examples)). |
 | `renderer` | `Renderers::Substitution.new` | How a chip's key becomes a value. The default is a plain hash lookup with no template engine. Swap in `Renderers::Liquid.new` for dotted access, drops, and filters. |
 | `sort` | `:name` | How the catalog is ordered in the prompt and dropdown. `:name` (case-insensitive alphabetical), `:key`, `false` to keep the catalog's given order, or a lambda (a `->(item)` sort key or a `->(a, b)` comparator). |
+| `toolbar` | `{ before: :undo }` | Where the button goes in the editor toolbar. `{ before: name }`, `{ after: name }`, or `false` for no button (see [Toolbar button](#toolbar-button)). |
 | `max_fragment_depth` | `1` | How many levels of `renders_as: :html` chips expand. The default resolves the variables inside a snippet but drops a snippet nested inside another snippet. Raise it to allow deeper nesting. |
 | `register_attachment(content_type:, resolve:, renders_as:, label:)` | variable type pre-registered | Adds or replaces a chip type. `renders_as:` is `:text` (default, the resolver returns a key whose value is substituted in as inert text) or `:html` (splices rich HTML in pre-sanitize, resolving inner `:text` chips in the same pass, bounded by `max_fragment_depth`). `label:` is the badge shown in the prompt when the list mixes types. Re-registering a content type (including the built-in variable type) replaces it, which is how you'd swap in a custom variable resolver. |
 
@@ -334,6 +335,31 @@ and lets you change the trigger characters and the empty state:
 
 ```erb
 <%= lexxy_variables_prompt(trigger: "%%", empty_results: t(".no_variables")) %>
+```
+
+### Toolbar button
+
+The variables button is the last one on the left side of the toolbar. Use
+`toolbar` to put it next to a different button:
+
+```ruby
+LexxyVariables.configure do |c|
+  c.toolbar = { before: :link }
+end
+```
+
+Use `{ after: :table }` to go after a button, or `false` for no button. The `{{`
+prompt still works without it.
+
+Lexxy's button names are `image`, `file`, `bold`, `italic`, `strikethrough`,
+`underline`, `format`, `highlight`, `link`, `quote`, `code`, `unordered-list`,
+`ordered-list`, `table`, `divider`, `undo` and `redo`. If the toolbar has no
+button with that name, the variables button goes at the end.
+
+To change it for one editor, pass `toolbar:` to the helper:
+
+```erb
+<%= lexxy_variables_prompt(toolbar: false) %>
 ```
 
 ## Multi-tenancy

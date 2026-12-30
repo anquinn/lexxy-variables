@@ -18,8 +18,11 @@ module LexxyVariables
   #   :name (case-insensitive alphabetical). Use :key to sort by key, false to
   #   preserve the catalog's given order, or a callable: a ->(item) sort key, or
   #   a ->(a, b) comparator.
+  # toolbar: where the button goes in the editor toolbar. { before: :undo }
+  #   (default), { after: :table }, or false for no button. Names are the
+  #   `name` attributes of Lexxy's toolbar buttons.
   class Configuration
-    attr_accessor :assigns, :renderer, :max_fragment_depth, :sort
+    attr_accessor :assigns, :renderer, :max_fragment_depth, :sort, :toolbar
     attr_reader :registry
     attr_writer :catalog
 
@@ -29,6 +32,7 @@ module LexxyVariables
       @max_fragment_depth = 1
       @catalog = []
       @sort = :name
+      @toolbar = { before: :undo }
       register_default_variable_type
     end
 

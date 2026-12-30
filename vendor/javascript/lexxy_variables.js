@@ -2,6 +2,8 @@ import * as Lexxy from "@37signals/lexxy"
 
 const VARIABLE_CONTENT_TYPE = "application/vnd.actiontext.variable"
 
+const DEFAULT_PLACEMENT = { before: "undo" }
+
 const ICON = `
   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -23,6 +25,9 @@ export default class VariableExtension extends Lexxy.Extension {
   }
 
   initializeToolbar(toolbar) {
+    const placement = this.#toolbarPlacement
+    if (placement === false) return
+
     const dropdown = document.createElement("lexxy-toolbar-dropdown")
     dropdown.className = "lexxy-editor__toolbar-dropdown"
     dropdown.innerHTML = `
@@ -35,11 +40,55 @@ export default class VariableExtension extends Lexxy.Extension {
       panel.appendChild(this.#menuButtonFor(item, dropdown))
     }
 
-    toolbar.appendChild(dropdown)
+    dropdown.onOpen = () => this.#keepInsideEditor(panel)
+
+    this.#place(dropdown, toolbar, placement)
   }
 
   get promptItems() {
     return Array.from(this.editorElement.querySelectorAll("lexxy-prompt[name='variable'] lexxy-prompt-item"))
+  }
+
+  get #toolbarPlacement() {
+    const prompt = this.editorElement.querySelector("lexxy-prompt[name='variable']")
+    return JSON.parse(prompt.dataset.toolbar ?? null) ?? DEFAULT_PLACEMENT
+  }
+
+  // Some buttons sit inside a dropdown, so anchor to the toolbar's direct child.
+  #place(dropdown, toolbar, { before, after }) {
+    this.#restoreOverflow(toolbar)
+
+    const button = toolbar.querySelector(`[name="${CSS.escape(before ?? after)}"]`)
+    const anchor = Array.from(toolbar.children).find((child) => child.contains(button))
+
+    if (!anchor) {
+      toolbar.append(dropdown)
+    } else if (before) {
+      anchor.before(dropdown)
+    } else {
+      anchor.after(dropdown)
+    }
+  }
+
+  // A reconnected editor can still have buttons in Lexxy's overflow menu. Put
+  // them back in order first, or the new button lands among the wrong ones.
+  #restoreOverflow(toolbar) {
+    for (const button of toolbar.querySelectorAll(".lexxy-editor__toolbar-overflow-menu > button")) {
+      const position = Number(button.dataset.position)
+      const next = Array.from(toolbar.children).find((child) => Number(child.dataset.position) > position)
+
+      button.removeAttribute("role")
+      toolbar.insertBefore(button, next ?? toolbar.querySelector(".lexxy-editor__toolbar-overflow"))
+    }
+  }
+
+  #keepInsideEditor(panel) {
+    panel.style.translate = "none"
+    const menu = panel.getBoundingClientRect()
+    const editor = this.editorElement.getBoundingClientRect()
+
+    const shift = Math.max(Math.min(0, editor.right - menu.right), editor.left - menu.left)
+    panel.style.translate = `${shift}px`
   }
 
   #menuButtonFor(item, dropdown) {

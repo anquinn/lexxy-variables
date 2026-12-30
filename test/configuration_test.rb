@@ -100,6 +100,10 @@ class ConfigurationTest < Minitest::Test
     assert_equal %w[b a], @config.resolve_catalog(nil).map { |i| i[:key] }
   end
 
+  def test_toolbar_defaults_to_before_undo
+    assert_equal({ before: :undo }, @config.toolbar)
+  end
+
   def test_register_attachment_adds_a_type
     @config.register_attachment(
       content_type: "application/vnd.actiontext.snippet",
