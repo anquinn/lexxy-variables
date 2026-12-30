@@ -10,7 +10,7 @@ module LexxyVariables
     def lexxy_variables_prompt(context: nil, trigger: "{{", empty_results: "No variables found", toolbar: LexxyVariables.config.toolbar)
       items = Array(LexxyVariables.config.resolve_catalog(context))
       render partial: "lexxy_variables/prompt",
-             locals: { items: items, trigger: trigger, empty_results: empty_results, toolbar: toolbar }
+             locals: { items: items, trigger: trigger, empty_results: empty_results, toolbar: JSON.generate(toolbar) }
     end
 
     # Default variable/attachment chip shown in the editor. `block:` renders the
