@@ -519,6 +519,6 @@ npm install
 npm run build
 ```
 
-CI runs the tests across Ruby 3.2–4.0, rubocop, the browser suite, and a check
-that `vendor/` and `docs/` match `src/`.
+CI runs the tests across Ruby 3.2–4.1 and on Rails 8.0, rubocop, the browser
+suite, and a check that `vendor/` and `docs/` match `src/`.
 
