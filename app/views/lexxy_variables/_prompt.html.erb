@@ -1,7 +1,7 @@
 <%# Feeds the editor extension. Built from LexxyVariables.config.catalog. A host
     can override this file by creating app/views/lexxy_variables/_prompt.html.erb. %>
 <% show_types = items.map { |i| LexxyVariables.item_content_type(i) }.uniq.size > 1 %>
-<lexxy-prompt trigger="<%= trigger %>" name="variable" empty-results="<%= empty_results %>" data-toolbar="<%= toolbar.to_json %>">
+<lexxy-prompt trigger="<%= trigger %>" name="variable" empty-results="<%= empty_results %>" data-toolbar="<%= JSON.generate(toolbar) %>">
   <% items.each do |item| %>
     <% key = LexxyVariables.item_key(item) %>
     <% name = LexxyVariables.item_name(item) %>

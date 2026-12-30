@@ -8,7 +8,7 @@
   toolbar: `{ before: :link }`, `{ after: :table }`, or `false` for no button.
   Set it in `LexxyVariables.configure`, or per editor with
   `lexxy_variables_prompt(toolbar: ...)`. If you override `_prompt.html.erb`,
-  add `data-toolbar="<%= toolbar.to_json %>"` to its `<lexxy-prompt>`.
+  add `data-toolbar="<%= JSON.generate(toolbar) %>"` to its `<lexxy-prompt>`.
 - **Visual change:** the button is now the last one on the left side of the
   toolbar, before undo. It used to come after redo.
 
