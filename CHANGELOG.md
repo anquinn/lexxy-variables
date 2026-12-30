@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.0
+## 1.1.0 (2026-12-30)
 
 - Add a 1px gap after each chip, so chips with no space between them no longer
   run together.
