@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0
+
+- Add a 1px gap after each chip, so chips with no space between them no longer
+  run together.
+
 ## 1.0.0 (2026-11-08)
 
 - Require Lexxy 1.0+ (README, Gemfile constraint and the `@37signals/lexxy`

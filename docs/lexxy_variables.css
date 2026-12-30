@@ -13,6 +13,7 @@
   color: var(--lexxy-variable-color, var(--lexxy-color-text));
   display: inline-block;
   font-size: 0.875em;
+  margin-inline-end: 1px;
   padding: 0 0.4em;
   white-space: nowrap;
 }
