@@ -34,13 +34,12 @@ action-text-attachment[content-type].node--selected:has(> .lexxy-variable) {
   border: var(--lexxy-variable-block-border, 1px dashed var(--lexxy-color-accent-medium));
 }
 
-/* Lexxy styles the panel itself. Extension buttons sit at the end of the
-   toolbar, so the panel opens toward the editor instead of past its edge. */
+/* Lexxy styles the panel itself. It opens from the start of the button, and
+   the extension shifts it back when it would pass the editor's edge. */
 .lexxy-variables-menu {
-  border-start-end-radius: 0;
+  border-start-start-radius: 0;
   flex-direction: column;
   font-family: var(--lexxy-font-base);
-  inset-inline-end: 0;
   max-block-size: var(--lexxy-variables-menu-max-height, 20rem);
   max-inline-size: var(--lexxy-variables-menu-max-width, min(20rem, 85vw));
   min-inline-size: 14rem;

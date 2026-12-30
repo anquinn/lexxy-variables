@@ -4,6 +4,13 @@
 
 - Add a 1px gap after each chip, so chips with no space between them no longer
   run together.
+- Add a `toolbar` option for where the variables button goes in the editor
+  toolbar: `{ before: :link }`, `{ after: :table }`, or `false` for no button.
+  Set it in `LexxyVariables.configure`, or per editor with
+  `lexxy_variables_prompt(toolbar: ...)`. If you override `_prompt.html.erb`,
+  add `data-toolbar="<%= toolbar.to_json %>"` to its `<lexxy-prompt>`.
+- **Visual change:** the button is now the last one on the left side of the
+  toolbar, before undo. It used to come after redo.
 
 ## 1.0.0 (2026-11-08)
 

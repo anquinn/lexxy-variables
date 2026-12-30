@@ -81,5 +81,10 @@
       </lexxy-prompt-item>
     </lexxy-prompt>
   </lexxy-editor>
+  <!-- /?toolbar={"after":"bold"} stands in for the helper's toolbar option. -->
+  <script>
+    const toolbar = new URLSearchParams(location.search).get("toolbar")
+    if (toolbar) document.querySelector("lexxy-prompt[name='variable']").dataset.toolbar = toolbar
+  </script>
 </body>
 </html>
