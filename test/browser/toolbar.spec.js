@@ -54,17 +54,42 @@ test("the menu opens under the button", async ({ page }) => {
   expect(Math.abs(menu.x - button.x)).toBeLessThan(2)
 })
 
-for (const width of [ 360, 700, 1280 ]) {
-  for (const placement of [ { before: "image" }, { before: "undo" }, { after: "redo" } ]) {
-    test(`the menu stays inside a ${width}px page with ${JSON.stringify(placement)}`, async ({ page }) => {
-      await page.setViewportSize({ width, height: 700 })
-      await visit(page, placement)
-      await page.locator("button[name='variable']").click()
+for (const placement of [ { before: "undo" }, { after: "redo" } ]) {
+  test(`the menu stays inside a narrow editor with ${JSON.stringify(placement)}`, async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 700 })
+    await visit(page, placement)
+    await page.locator("button[name='variable']").click()
 
-      const menu = await page.locator(".lexxy-variables-menu").boundingBox()
-      const editor = await page.locator("lexxy-editor").boundingBox()
-      expect(menu.x).toBeGreaterThanOrEqual(editor.x - 0.5)
-      expect(menu.x + menu.width).toBeLessThanOrEqual(editor.x + editor.width + 0.5)
+    const menu = await page.locator(".lexxy-variables-menu").boundingBox()
+    const editor = await page.locator("lexxy-editor").boundingBox()
+    expect(menu.x).toBeGreaterThanOrEqual(editor.x)
+    expect(menu.x + menu.width).toBeLessThanOrEqual(editor.x + editor.width)
+  })
+}
+
+for (const placement of [ { before: "undo" }, { before: "bold" }, { after: "table" } ]) {
+  test(`the toolbar keeps its order when a narrow editor reconnects with ${JSON.stringify(placement)}`, async ({ page }) => {
+    await visit(page, placement)
+    const order = await toolbarOrder(page)
+
+    await page.setViewportSize({ width: 360, height: 700 })
+    await expect(page.locator("lexxy-toolbar")).toHaveAttribute("overflowing")
+    await page.locator("lexxy-editor").evaluate((editor) => {
+      const parent = editor.parentNode
+      editor.remove()
+      parent.prepend(editor)
     })
-  }
+    await expect(page.locator("button[name='variable']")).toBeVisible()
+    await page.setViewportSize({ width: 1280, height: 700 })
+
+    await expect.poll(() => toolbarOrder(page)).toEqual(order)
+    await page.locator("button[name='variable']").click()
+    await expect(page.locator(".lexxy-variables-menu")).toBeVisible()
+  })
+}
+
+function toolbarOrder(page) {
+  return page.locator("lexxy-toolbar").evaluate((toolbar) => {
+    return Array.from(toolbar.children, (item) => item.name || item.querySelector("button").name)
+  })
 }

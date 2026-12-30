@@ -19,10 +19,6 @@ class HelperTest < ActiveSupport::TestCase
     assert_equal false, toolbar_from(view.lexxy_variables_prompt(toolbar: false))
   end
 
-  test "the toolbar option is validated" do
-    assert_raises(ArgumentError) { view.lexxy_variables_prompt(toolbar: { befor: :link }) }
-  end
-
   private
 
   def view

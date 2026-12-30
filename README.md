@@ -296,9 +296,6 @@ LexxyVariables.configure do |c|
   # Opt into Liquid for dotted access, drops, and filters.
   c.renderer = LexxyVariables::Renderers::Liquid.new
 
-  # Where the button goes in the editor toolbar.
-  c.toolbar = { after: :link }
-
   # A second chip type. Snippets expand to rich HTML instead of an escaped value.
   c.register_attachment(
     content_type: "application/vnd.actiontext.snippet",
@@ -351,8 +348,8 @@ LexxyVariables.configure do |c|
 end
 ```
 
-Use `{ after: :table }` to go after a button, or `false` to remove the variables
-button and keep the `{{` prompt.
+Use `{ after: :table }` to go after a button, or `false` for no button. The `{{`
+prompt still works without it.
 
 Lexxy's button names are `image`, `file`, `bold`, `italic`, `strikethrough`,
 `underline`, `format`, `highlight`, `link`, `quote`, `code`, `unordered-list`,

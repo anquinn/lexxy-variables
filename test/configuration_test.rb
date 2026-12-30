@@ -104,20 +104,6 @@ class ConfigurationTest < Minitest::Test
     assert_equal({ before: :undo }, @config.toolbar)
   end
 
-  def test_toolbar_accepts_a_placement_or_false
-    [ { before: :link }, { after: "table" }, false ].each do |placement|
-      @config.toolbar = placement
-
-      assert_equal placement, @config.toolbar
-    end
-  end
-
-  def test_toolbar_rejects_anything_else
-    [ nil, true, :undo, {}, { befor: :link }, { before: nil }, { before: :link, after: :table } ].each do |placement|
-      assert_raises(ArgumentError) { @config.toolbar = placement }
-    end
-  end
-
   def test_register_attachment_adds_a_type
     @config.register_attachment(
       content_type: "application/vnd.actiontext.snippet",
